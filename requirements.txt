@@ -1,0 +1,4 @@
+# Stage 1 uses only the Python standard library.
+# External dependencies for web search tool:
+requests>=2.31.0
+beautifulsoup4>=4.12.0

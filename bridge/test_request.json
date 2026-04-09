@@ -1,0 +1,4 @@
+{
+  "goal": "Find latest OpenAI news and choose most important",
+  "adapter": "agent"
+}
