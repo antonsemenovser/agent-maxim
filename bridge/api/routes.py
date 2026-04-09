@@ -62,6 +62,38 @@ def create_run(body: CreateRunRequest):
     forced_adapter = "agent"
     safe_print(f"=== USING ADAPTER: {forced_adapter} ===")
     
+    # Handle greetings directly - no need to run agent
+    goal_lower = body.goal.strip().lower()
+    greetings = {
+        "привет": "Привет! Я Agent Maxim. Напиши, что хочешь найти - я помогу!",
+        "hi": "Hi! I'm Agent Maxim. What would you like to find?",
+        "hello": "Hello! I'm Agent Maxim. What would you like to find?",
+        "здравствуй": "Здравствуй! Я Agent Maxim. Напиши, что хочешь найти - я помогу!",
+        "приветик": "Приветик! Чем могу помочь?",
+        "йо": "Йо! Чем могу помочь?",
+        "прив": "Прив! Что ищем?",
+        "здорово": "Здорово! Чем могу помочь?",
+        "йоу": "Йоу! Что хочешь найти?",
+    }
+    
+    if goal_lower in greetings:
+        from datetime import datetime, timezone
+        now = datetime.now(timezone.utc).isoformat()
+        safe_print(f"=== GREETING DETECTED: {goal_lower} - returning quick response ===")
+        return RunResponse(
+            run_id=body.run_id or "greeting",
+            goal=body.goal,
+            status="done",
+            adapter=forced_adapter,
+            adapter_mode="greeting",
+            instruction=body.goal,
+            response=greetings[goal_lower],
+            error=None,
+            exit_code=0,
+            created_at=now,
+            updated_at=now,
+        )
+    
     # DEBUG: Log encoding details
     safe_print(f"[ENCODING DEBUG] Raw goal: {body.goal}")
     safe_print(f"[ENCODING DEBUG] Repr goal: {repr(body.goal)}")
